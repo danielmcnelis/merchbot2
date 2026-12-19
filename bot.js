@@ -105,7 +105,7 @@ client.on('ready', async () => {
 // SUBSCRIPTION
 client.on('guildMemberUpdate', async (oldMember, newMember) => {
     try {
-        if (oldMember.guild.id !== '1488566624536494364') return
+        if (oldMember.guild.id !== '1583964041410248778') return
         const oldRoles = oldMember.roles.cache
         const newRoles = newMember.roles.cache
     
@@ -123,7 +123,7 @@ client.on('guildMemberUpdate', async (oldMember, newMember) => {
                 order: [['createdAt', 'DESC']]
             })
 
-            const guild = client.guilds.cache.get('1488566624536494364')
+            const guild = client.guilds.cache.get('1583964041410248778')
             const channel = guild.channels.cache.get('1372580469039693976')
             awardPacks(channel, newMember, set, 3)
         }

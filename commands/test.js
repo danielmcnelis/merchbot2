@@ -202,7 +202,7 @@ export default {
 
                 // for (let i = 0; i < pairings.length; i++){
                 //     const pairing = pairings[i]
-                //     await pairing.update({ serverId: '1488566624536494364' })
+                //     await pairing.update({ serverId: '1583964041410248778' })
                 // }
 
                 // const newAccount = await Player.findOne({

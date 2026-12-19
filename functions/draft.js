@@ -98,7 +98,7 @@ export const initiateDraft = async(fuzzyPrints) => {
 //GET DRAFT CONFIRMATION
 export const getDraftConfirmation = async (draftEntry, contestant) => {
     const draftChannel = client.channels.cache.get(draftChannelId)
-    const guild = client.guilds.cache.get("1488566624536494364")
+    const guild = client.guilds.cache.get("1583964041410248778")
     const playerId = draftEntry.player.discordId
     const member = await guild.members.fetch(playerId)
     if (!member) return draftChannel.send({ content: `${draftEntry.playerName} cannot be sent DMs.` })
@@ -153,7 +153,7 @@ export const getDraftConfirmation = async (draftEntry, contestant) => {
 
 //ASSIGN DRAFT ROLES
 export const assignDraftRoles = async (arenaEntries) => {
-    const guild = client.guilds.cache.get("1488566624536494364")
+    const guild = client.guilds.cache.get("1583964041410248778")
     for (let i = 0; i < draftEntries.length; i++) {
         const draftEntry = draftEntries[i]
         const member = await guild.members.fetch(draftEntry.player.discordId)

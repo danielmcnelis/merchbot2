@@ -137,7 +137,7 @@ export const checkIfPlayerHasMax = async (playerId, cardId) => {
         }
     })
 
-    if (inv?.quantity >= 3) return true
+    if (inv?.quantity === 3) return true
 
     const isForbidden = await Status.count({
         where: {
@@ -148,7 +148,11 @@ export const checkIfPlayerHasMax = async (playerId, cardId) => {
         }
     })
 
-    if (isForbidden) return true
+    if (isForbidden) {
+        return true
+    } else {
+        if (inv?.quantity === 0) return false
+    }
 
     const isLimited = await Status.count({
         where: {
@@ -159,7 +163,7 @@ export const checkIfPlayerHasMax = async (playerId, cardId) => {
         }
     })
 
-    if (isLimited && inv?.quantity >= 1) return true
+    if (isLimited && inv?.quantity === 1) return true
 
     const isSemiLimited = await Status.count({
         where: {
@@ -170,7 +174,7 @@ export const checkIfPlayerHasMax = async (playerId, cardId) => {
         }
     })
 
-    if (isSemiLimited && inv?.quantity >= 2) return true
+    if (isSemiLimited && inv?.quantity === 2) return true
 
     return false
 }
@@ -189,8 +193,6 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                 },
                 order: [['cardSlot', 'ASC']]
             })].filter(async (p) => (!await checkIfPlayerHasMax(player.id, p.cardId))).map((p) => p.cardCode)
-
-            console.log('commons', commons)
 
             const rares = [...await ForgedPrint.findAll({ 
                 where: {

@@ -128,49 +128,95 @@ export const awardPacks = async (channel, member, set, num = 1) => {
     return channel.send({ content: `<@${member.user.id}> was awarded ${num === 1 ? 'a' : num} ${num === 1 ? 'Pack' : 'Packs'} of ${set.name}.${eval(set.code)} Congratulations!`})
 }
 
+// CHECK IF PLAYER HAS MAX
+export const checkIfPlayerHasMax = async (playerId, cardId) => {
+    const inv = await ForgedInventory.findOne({
+        where: {
+            playerId: playerId,
+            cardId: cardId
+        }
+    })
 
-// AWARD FIRST EIGHT PACKS
+    if (inv >= 3) return true
+
+    const isForbidden = await Status.count({
+        where: {
+            category: 'Forged',
+            banlist: 'Dec 2026',
+            restriction: 'semi-limited',
+            cardId: cardId
+        }
+    })
+
+    if (isForbidden) return true
+
+    const isLimited = await Status.count({
+        where: {
+            category: 'Forged',
+            banlist: 'Dec 2026',
+            restriction: 'limited',
+            cardId: cardId
+        }
+    })
+    if (isLimited && inv >= 1) return true
+
+    const isSemiLimited = await Status.count({
+        where: {
+            category: 'Forged',
+            banlist: 'Dec 2026',
+            restriction: 'semi-limited',
+            cardId: cardId
+        }
+    })
+
+    if (isSemiLimited && inv >= 2) return true
+
+    return false
+}
+
+
+// AWARD FIRST TWELVE PACKS
 export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
     const player = await Player.findByDiscordId(member.user.id)
 	
-    const commons = [...await ForgedPrint.findAll({ 
-        where: {
-            forgedSetId: set.id,
-            rarity: "com"
-        },
-        order: [['cardSlot', 'ASC']]
-    })].map((p) => p.cardCode)
-
-    const rares = [...await ForgedPrint.findAll({ 
-        where: {
-            forgedSetId: set.id,
-            rarity: "rar"
-        },
-        order: [['cardSlot', 'ASC']]
-    })].map((p) => p.cardCode)
-
-    const supers = [...await ForgedPrint.findAll({ 
-        where: {
-            forgedSetId: set.id,
-            rarity: "sup"
-        },
-        order: [['cardSlot', 'ASC']]
-    })].filter((p) => !p.cardCode.includes('-SE')).map((p) => p.cardCode)
-
-    const ultras = [...await ForgedPrint.findAll({ 
-        where: {
-            forgedSetId: set.id,
-            rarity: "ult"
-        },
-        order: [['cardSlot', 'ASC']]
-    })].map((p) => p.cardCode)
-
     for (let j = 0; j < num; j++) {
         try {
+            const commons = [...await ForgedPrint.findAll({ 
+                where: {
+                    forgedSetId: set.id,
+                    rarity: "com"
+                },
+                order: [['cardSlot', 'ASC']]
+            })].map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.cardId))
+
+            const rares = [...await ForgedPrint.findAll({ 
+                where: {
+                    forgedSetId: set.id,
+                    rarity: "rar"
+                },
+                order: [['cardSlot', 'ASC']]
+            })].map((p) => p.cardCode).map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.cardId))
+
+            const supers = [...await ForgedPrint.findAll({ 
+                where: {
+                    forgedSetId: set.id,
+                    rarity: "sup"
+                },
+                order: [['cardSlot', 'ASC']]
+            })].filter((p) => !p.cardCode.includes('-SE')).map((p) => p.cardCode).map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.cardId))
+
+            const ultras = [...await ForgedPrint.findAll({ 
+                where: {
+                    forgedSetId: set.id,
+                    rarity: "ult"
+                },
+                order: [['cardSlot', 'ASC']]
+            })].map((p) => p.cardCode).map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.cardId))
+        
             const results = [`\n${eval(set.emoji)} - ${set.name} Pack${num > 1 ? ` ${j + 1}` : ''} - ${eval(set.altEmoji)}`]            
             const yourCommons = getRandomSubset(commons, set.commonsPerPack)
             const yourRare = getRandomElement(rares)
-            const yourFoil = j < 10 ? getRandomElement(supers) : getRandomElement(ultras)
+            const yourFoil = j < 9 ? getRandomElement(supers) : getRandomElement(ultras)
             const yourPack = [...yourCommons.sort(), yourRare, yourFoil].filter((e) => !!e)
             
             let yourCardArtworkIds = []

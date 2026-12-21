@@ -188,7 +188,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                     rarity: "com"
                 },
                 order: [['cardSlot', 'ASC']]
-            })].filter((p) => !checkIfPlayerHasMax(player.id, p.cardId)).map((p) => p.cardCode)
+            })].filter(async (p) => (!await checkIfPlayerHasMax(player.id, p.cardId))).map((p) => p.cardCode)
 
             console.log('commons', commons)
 
@@ -198,7 +198,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                     rarity: "rar"
                 },
                 order: [['cardSlot', 'ASC']]
-            })].filter((p) => !checkIfPlayerHasMax(player.id, p.cardId)).map((p) => p.cardCode)
+            })].filter(async (p) => (!await checkIfPlayerHasMax(player.id, p.cardId))).map((p) => p.cardCode)
 
             const supers = [...await ForgedPrint.findAll({ 
                 where: {
@@ -206,7 +206,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                     rarity: "sup"
                 },
                 order: [['cardSlot', 'ASC']]
-            })].filter((p) => !p.cardCode.includes('-SE')).filter((p) => !checkIfPlayerHasMax(player.id, p.cardId)).map((p) => p.cardCode)
+            })].filter((p) => !p.cardCode.includes('-SE')).filter(async (p) => (!await checkIfPlayerHasMax(player.id, p.cardId))).map((p) => p.cardCode)
 
             const ultras = [...await ForgedPrint.findAll({ 
                 where: {
@@ -214,7 +214,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                     rarity: "ult"
                 },
                 order: [['cardSlot', 'ASC']]
-            })].filter((p) => !checkIfPlayerHasMax(player.id, p.cardId)).map((p) => p.cardCode)
+            })].filter(async (p) => (!await checkIfPlayerHasMax(player.id, p.cardId))).map((p) => p.cardCode)
         
             const results = [`\n${eval(set.emoji)} - ${set.name} Pack${num > 1 ? ` ${j + 1}` : ''} - ${eval(set.altEmoji)}`]            
             const yourCommons = getRandomSubset(commons, set.commonsPerPack)

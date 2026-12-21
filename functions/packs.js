@@ -8,7 +8,7 @@ const Canvas = require('canvas')
 import {AttachmentBuilder} from 'discord.js'
 import fs from 'fs'
 import { Op } from 'sequelize'
-import { Auction, Bid, Card, ForgedPrint, ForgedSet, ForgedInventory, Player } from '../database/index.js'
+import { Auction, Bid, Card, ForgedPrint, ForgedSet, ForgedInventory, Player, Status } from '../database/index.js'
 import { getRandomElement, getRandomSubset } from './utility.js'
 import channels from '../static/channels.json' with { type: 'json' }
 const { botSpamChannelId } = channels

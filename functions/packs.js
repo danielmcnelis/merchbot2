@@ -130,7 +130,7 @@ export const awardPacks = async (channel, member, set, num = 1) => {
 
 
 // AWARD FIRST EIGHT PACKS
-export const awardFirstEightPacks = async (channel, member, set, num = 8) => {
+export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
     const player = await Player.findByDiscordId(member.user.id)
 	
     const commons = [...await ForgedPrint.findAll({ 
@@ -170,7 +170,7 @@ export const awardFirstEightPacks = async (channel, member, set, num = 8) => {
             const results = [`\n${eval(set.emoji)} - ${set.name} Pack${num > 1 ? ` ${j + 1}` : ''} - ${eval(set.altEmoji)}`]            
             const yourCommons = getRandomSubset(commons, set.commonsPerPack)
             const yourRare = getRandomElement(rares)
-            const yourFoil = j < 6 ? getRandomElement(supers) : getRandomElement(ultras)
+            const yourFoil = j < 10 ? getRandomElement(supers) : getRandomElement(ultras)
             const yourPack = [...yourCommons.sort(), yourRare, yourFoil].filter((e) => !!e)
             
             let yourCardArtworkIds = []

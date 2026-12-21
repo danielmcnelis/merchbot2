@@ -42,7 +42,7 @@ export default {
                 return daysDifference
             }
               
-            const previousDate = new Date('2026-07-10 00:01:00+00')
+            const previousDate = new Date('2026-12-21 00:01:00+00')
             const days = daysSince(previousDate)
             let starchips = 240 + (30 * (days))
             if (starchips > 600) starchips = 600

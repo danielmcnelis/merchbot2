@@ -195,7 +195,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                     rarity: "rar"
                 },
                 order: [['cardSlot', 'ASC']]
-            })].map((p) => p.cardCode).map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.cardId))
+            })].map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.cardId))
 
             const supers = [...await ForgedPrint.findAll({ 
                 where: {
@@ -203,7 +203,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                     rarity: "sup"
                 },
                 order: [['cardSlot', 'ASC']]
-            })].filter((p) => !p.cardCode.includes('-SE')).map((p) => p.cardCode).map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.cardId))
+            })].filter((p) => !p.cardCode.includes('-SE')).map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.cardId))
 
             const ultras = [...await ForgedPrint.findAll({ 
                 where: {
@@ -211,7 +211,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                     rarity: "ult"
                 },
                 order: [['cardSlot', 'ASC']]
-            })].map((p) => p.cardCode).map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.cardId))
+            })].map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.cardId))
         
             const results = [`\n${eval(set.emoji)} - ${set.name} Pack${num > 1 ? ` ${j + 1}` : ''} - ${eval(set.altEmoji)}`]            
             const yourCommons = getRandomSubset(commons, set.commonsPerPack)

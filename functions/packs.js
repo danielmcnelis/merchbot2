@@ -189,6 +189,8 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                 order: [['cardSlot', 'ASC']]
             })].filter((p) => !checkIfPlayerHasMax(player.id, p.cardId)).map((p) => p.cardCode)
 
+            console.log('commons', commons)
+
             const rares = [...await ForgedPrint.findAll({ 
                 where: {
                     forgedSetId: set.id,

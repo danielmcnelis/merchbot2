@@ -195,7 +195,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                     rarity: "rar"
                 },
                 order: [['cardSlot', 'ASC']]
-            })].map((p) => p.cardCode).map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.cardId))
+            })].map((p) => p.cardCode).map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.card.id))
 
             const supers = [...await ForgedPrint.findAll({ 
                 where: {

@@ -52,7 +52,7 @@ export default {
 
             const set = await ForgedSet.findOne({ where: { code: 'MDW' }})
             // await interaction.editReply({ content: `${player.name} began the game! Please check your DMs for your first 12 packs, then use the command **/inventory** to view your inventory! Also, make sure to read <#1488566625690194075> and check out your **/wallet**!` })
-            await interaction.editReply({ content: `${player.name} began the game! ${koolaid} Please check your DMs for your first 8 packs and a YDK file of your starting inventory! ${blue} Also, make sure to read <#1488566625690194075> ${cavebob} and check out your **/wallet**! ${scheming}` })
+            await interaction.editReply({ content: `${player.name} began the game! ${koolaid} Please check your DMs for your first 12 packs and a YDK file of your starting inventory! ${blue} Also, make sure to read <#1488566625690194075> ${cavebob} and check out your **/wallet**! ${scheming}` })
             await awardFirstTwelvePacks(interaction.channel, interaction.member, set)
             // await awardBox(interaction.channel, interaction.member, set, 24)
             return await sendInventoryYDK(interaction, player)

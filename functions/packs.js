@@ -142,7 +142,7 @@ export const checkIfPlayerHasMax = async (playerId, cardId) => {
     const isForbidden = await Status.count({
         where: {
             category: 'Forged',
-            banlist: 'Dec 2026',
+            banlist: 'December 2026',
             restriction: 'semi-limited',
             cardId: cardId
         }
@@ -153,17 +153,18 @@ export const checkIfPlayerHasMax = async (playerId, cardId) => {
     const isLimited = await Status.count({
         where: {
             category: 'Forged',
-            banlist: 'Dec 2026',
+            banlist: 'December 2026',
             restriction: 'limited',
             cardId: cardId
         }
     })
+    
     if (isLimited && inv >= 1) return true
 
     const isSemiLimited = await Status.count({
         where: {
             category: 'Forged',
-            banlist: 'Dec 2026',
+            banlist: 'December 2026',
             restriction: 'semi-limited',
             cardId: cardId
         }

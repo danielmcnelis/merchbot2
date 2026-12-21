@@ -186,7 +186,6 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                     forgedSetId: set.id,
                     rarity: "com"
                 },
-                include: Card,
                 order: [['cardSlot', 'ASC']]
             })].map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.cardId))
 
@@ -195,16 +194,14 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                     forgedSetId: set.id,
                     rarity: "rar"
                 },
-                include: Card,
                 order: [['cardSlot', 'ASC']]
-            })].map((p) => p.cardCode).map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.card.id))
+            })].map((p) => p.cardCode).map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.cardId))
 
             const supers = [...await ForgedPrint.findAll({ 
                 where: {
                     forgedSetId: set.id,
                     rarity: "sup"
                 },
-                include: Card,
                 order: [['cardSlot', 'ASC']]
             })].filter((p) => !p.cardCode.includes('-SE')).map((p) => p.cardCode).map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.cardId))
 
@@ -213,7 +210,6 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                     forgedSetId: set.id,
                     rarity: "ult"
                 },
-                include: Card,
                 order: [['cardSlot', 'ASC']]
             })].map((p) => p.cardCode).map((p) => p.cardCode).filter((p) => !checkIfPlayerHasMax(player.id, p.cardId))
         

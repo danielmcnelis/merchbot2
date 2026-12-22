@@ -148,11 +148,7 @@ export const checkIfPlayerHasMax = async (playerId, cardId) => {
         }
     })
 
-    if (!!isForbidden) {
-        return true
-    } else {
-        if (inv?.quantity >= 0) return false
-    }
+    if (!!isForbidden) return true
 
     const isLimited = await Status.count({
         where: {

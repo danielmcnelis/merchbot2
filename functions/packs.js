@@ -171,7 +171,10 @@ export const checkIfPlayerHasMax = async (playerId, cardId) => {
         console.log('!!isLimited && inv?.quantity >= 1', !!isLimited && inv?.quantity >= 1)
     }
 
-    if (!!isLimited && inv?.quantity >= 1) return true
+    if (!!isLimited && inv?.quantity >= 1) {
+        console.log('RETURNING TRUE')
+        return true
+    }
 
     const isSemiLimited = await Status.count({
         where: {
@@ -225,6 +228,8 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                 },
                 order: [['cardSlot', 'ASC']]
             })].filter(async (p) => (!await checkIfPlayerHasMax(player.id, p.cardId))).map((p) => p.cardCode)
+
+            console.log('ultras', ultras)
         
             const results = [`\n${eval(set.emoji)} - ${set.name} Pack${num > 1 ? ` ${j + 1}` : ''} - ${eval(set.altEmoji)}`]            
             const yourCommons = getRandomSubset(commons, set.commonsPerPack)

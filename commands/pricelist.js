@@ -3,7 +3,7 @@ import { SlashCommandBuilder } from 'discord.js'
 import { ForgedInventory, ForgedPrint, ForgedSet, Player } from '../database/index.js'
 import { Op } from 'sequelize'
 import emojis from '../static/emojis.json' with { type: 'json' }
-const { MDW, greenmark, com, emptybox, rar, scr, sup, tres, ult, arena, stardust, rising, falling } = emojis
+const { MDL, greenmark, com, emptybox, rar, scr, sup, tres, ult, arena, stardust, rising, falling } = emojis
 
 export default {
 	data: new SlashCommandBuilder()

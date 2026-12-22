@@ -5,7 +5,7 @@ import { Op } from 'sequelize'
 import { isMod } from '../functions/utility.js'
 import { awardBox, awardPacks } from '../functions/packs.js'
 import emojis from '../static/emojis.json' with { type: 'json' }
-const {MDW, com, rar, sup, ult, scr, stardust, starchips, amulets, bolts, cacti, crowns, orbs, sandals, koolaid, feathers, gems, lotuses, capes, nets, roses, eggs, fossils, hooks, magnets, threads, tomoe } = emojis
+const {MDL, com, rar, sup, ult, scr, stardust, starchips, amulets, bolts, cacti, crowns, orbs, sandals, koolaid, feathers, gems, lotuses, capes, nets, roses, eggs, fossils, hooks, magnets, threads, tomoe } = emojis
 
 export default {
 	data: new SlashCommandBuilder()

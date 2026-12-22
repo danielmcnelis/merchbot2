@@ -5,7 +5,7 @@ import { Op } from 'sequelize'
 import emojis from '../static/emojis.json' with { type: 'json' }
 import { getRandomElement, getRandomSubset } from '../functions/utility.js'
 import { drawPack } from '../functions/packs.js'
-const {com, rar, sup, ult, scr, MDW, starchips, stardust} = emojis
+const {com, rar, sup, ult, scr, MDL, starchips, stardust} = emojis
 
 
 export default {

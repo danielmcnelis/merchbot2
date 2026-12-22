@@ -3,7 +3,7 @@ import { InteractionContextType, SlashCommandBuilder } from 'discord.js'
 import { ForgedInventory, ForgedPrint, Player, Transaction, Trade, Wallet } from '../database/index.js'
 import { Op } from 'sequelize'
 import emojis from '../static/emojis.json' with { type: 'json' }
-const { king, master, scheming, robbed, starchips, rock, gold, treasure, MDW } = emojis
+const { king, master, scheming, robbed, starchips, rock, gold, treasure, MDL } = emojis
 import channels from '../static/channels.json' with { type: 'json' }
 const { marketPlaceChannelId, arenaChannelId } = channels
 
@@ -49,7 +49,7 @@ export default {
                 const inv = invs[i]
                 networth += inv.quantity * inv.forgedPrint.marketPrice * 0.1
                 if (inv.quantity > 0) printCount++
-                if ((inv.cardCode.includes('MDW-0') || inv.cardCode.includes('MDW-1')) && inv.quantity >= 3) mdwCount++
+                if ((inv.cardCode.includes('MDL-0') || inv.cardCode.includes('MDL-1')) && inv.quantity >= 3) mdwCount++
             }
 
             const totalPlayers = await Wallet.count() - 1
@@ -77,7 +77,7 @@ export default {
             allNetworths.sort((a, b) => b - a)
             const networthRanking = allNetworths.indexOf(networth) + 1
 
-            if (mdwCount === 200) completeSets.push(`MDW ${MDW}`)
+            if (mdwCount === 200) completeSets.push(`MDL ${MDL}`)
 
             const tradeCount = await Transaction.count({
                 where: {

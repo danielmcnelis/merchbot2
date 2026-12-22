@@ -36,7 +36,7 @@ export default {
 
             const set = await ForgedSet.findOne({ 
                 where: { 
-                    code: 'MYA',
+                    code: 'MDL',
                     type: 'core',
                     forSale: true
                 },

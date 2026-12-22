@@ -62,31 +62,6 @@ export default {
 
                     for (let i = 0; i < invs.length; i++) {
                         const inv = invs[i]
-                        const quantity = inv.quantity
-                        const forgedPrintId = inv.forgedPrintId
-
-                        const merchbotInv = await ForgedInventory.findOne({
-                            where: {
-                                forgedPrintId: forgedPrintId,
-                                playerId: 'ZXyLL1wTcEZXSZYtegEuTr'
-                            }
-                        })
-
-                        if (merchbotInv) {
-                            const newQuantity = merchbotInv.quantity + quantity
-                            await merchbotInv.update({ quantity: newQuantity })
-                        } else {
-                            await ForgedInventory.create({
-                                cardName: inv.cardName,
-                                cardCode: inv.cardCode,
-                                forgedPrintId: forgedPrintId,
-                                quantity: quantity,
-                                playerName: 'MerchBot',
-                                playerId: 'ZXyLL1wTcEZXSZYtegEuTr'
-                            })
-                        }
-
-                        console.log(`Donating ${quantity} ${inv.cardCode} to MerchBot.`)
                         console.log(`Destroying ${player.name}'s ${inv.cardCode} Inventory.`)
                         await inv.destroy()
                     }

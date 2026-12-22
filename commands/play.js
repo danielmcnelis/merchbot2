@@ -44,15 +44,15 @@ export default {
               
             const previousDate = new Date('2026-12-21 00:01:00+00')
             const days = daysSince(previousDate)
-            let starchips = 240 + (30 * (days))
-            if (starchips > 600) starchips = 600
-            let stardust = 30000 + (800 * (days))
-            if (stardust > 50000) stardust = 50000
+            let starchips = 0 + (40 * (days))
+            if (starchips > 800) starchips = 800
+            let stardust = 0 + (150 * (days))
+            if (stardust > 20000) stardust = 20000
             await Wallet.create({ playerId: player.id, playerName: player.name, starchips, stardust })
 
             const set = await ForgedSet.findOne({ where: { code: 'MDL' }})
-            // await interaction.editReply({ content: `${player.name} began the game! Please check your DMs for your first 12 packs, then use the command **/inventory** to view your inventory! Also, make sure to read <#1488566625690194075> and check out your **/wallet**!` })
-            await interaction.editReply({ content: `${player.name} began the game! ${koolaid} Please check your DMs for your first 12 packs and a YDK file of your starting inventory! ${blue} Also, make sure to read <#1488566625690194075> ${cavebob} and check out your **/wallet**! ${scheming}` })
+            // await interaction.editReply({ content: `${player.name} began the game! Please check your DMs for your first 12 packs, then use the command **/inventory** to view your inventory! Also, make sure to read <#1583964042144391242> and check out your **/wallet**!` })
+            await interaction.editReply({ content: `${player.name} began the game! ${koolaid} Please check your DMs for your first 12 packs and a YDK file of your starting inventory! ${blue} Also, make sure to read <#1583964042144391242> ${cavebob} and check out your **/wallet**! ${scheming}` })
             await awardFirstTwelvePacks(interaction.channel, interaction.member, set)
             // await awardBox(interaction.channel, interaction.member, set, 24)
             return await sendInventoryYDK(interaction, player)

@@ -40,16 +40,16 @@ export default {
 
             const set = await ForgedSet.findOne({ 
                 where: { 
-                    code: 'MYA',
+                    code: 'MDL',
                     type: 'core',
                     forSale: true
                 },
                 order: [['createdAt', 'DESC']]
             })
 
-            const mya = await ForgedSet.findOne({ 
+            const mdl = await ForgedSet.findOne({ 
                 where: { 
-                    code: 'MYA',
+                    code: 'MDL',
                     type: 'core',
                     forSale: true
                 }
@@ -155,7 +155,7 @@ export default {
                         //     await awardBox(interaction.channel, interaction.member, coc)
                         //     return await daily.update({ isProcessing: false })
                         // } else {
-                            await awardPacks(interaction.channel, interaction.member, mya, num)
+                            await awardPacks(interaction.channel, interaction.member, mdl, num)
                             return await daily.update({ isProcessing: false })
                         // }
                     }, 4000)

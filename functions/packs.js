@@ -187,6 +187,7 @@ export const checkIfPlayerHasMax = async (playerId, cardId) => {
 
 // AWARD FIRST TWELVE PACKS
 export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
+    console.log('awardFirstTwelvePacks()')
     const player = await Player.findByDiscordId(member.user.id)
 	
     for (let j = 0; j < num; j++) {
@@ -201,13 +202,14 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
 
             for (let z = 0; z < commons.length; z++) {
                 const common = commons[z]
-                const hasMax = checkIfPlayerHasMax(common)
+                const hasMax = checkIfPlayerHasMax(player.id, common.cardId)
                 if (hasMax) {
                     commons = commons.splice(z, 1)
                     z--
                 }
             }
             
+            console.log('commons', commons)
             commons = commons.map((p) => p.cardCode)
 
             let rares = [...await ForgedPrint.findAll({ 
@@ -220,7 +222,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
 
             for (let z = 0; z < rares.length; z++) {
                 const rare = rares[z]
-                const hasMax = checkIfPlayerHasMax(rare)
+                const hasMax = checkIfPlayerHasMax(player.id, rare.cardId)
                 if (hasMax) {
                     rares = rares.splice(z, 1)
                     z--
@@ -239,7 +241,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
 
             for (let z = 0; z < supers.length; z++) {
                 const superRare = supers[z]
-                const hasMax = checkIfPlayerHasMax(superRare)
+                const hasMax = checkIfPlayerHasMax(player.id, superRare.cardId)
                 if (hasMax) {
                     supers = supers.splice(z, 1)
                     z--
@@ -258,7 +260,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
 
             for (let z = 0; z < ultras.length; z++) {
                 const ultra = ultras[z]
-                const hasMax = checkIfPlayerHasMax(ultra)
+                const hasMax = checkIfPlayerHasMax(player.id, ultra.cardId)
                 if (hasMax) {
                     ultras = ultras.splice(z, 1)
                     z--

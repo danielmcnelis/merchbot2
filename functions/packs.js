@@ -208,7 +208,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                 const hasMax = checkIfPlayerHasMax(player.id, common.cardId)
                 if (hasMax) {
                     commons = commons.splice(z, 1)
-                    z--
+                    z = z - 1
                 }
             }
             
@@ -229,7 +229,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                 const hasMax = checkIfPlayerHasMax(player.id, rare.cardId)
                 if (hasMax) {
                     rares = rares.splice(z, 1)
-                    z--
+                    z = z - 1
                 }
             }
             
@@ -248,7 +248,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                 const hasMax = checkIfPlayerHasMax(player.id, superRare.cardId)
                 if (hasMax) {
                     supers = supers.splice(z, 1)
-                    z--
+                    z = z - 1
                 }
             }
             
@@ -267,7 +267,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                 const hasMax = checkIfPlayerHasMax(player.id, ultra.cardId)
                 if (hasMax) {
                     ultras = ultras.splice(z, 1)
-                    z--
+                    z = z - 1
                 }
             }
             

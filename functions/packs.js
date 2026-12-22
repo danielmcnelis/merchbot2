@@ -137,7 +137,7 @@ export const checkIfPlayerHasMax = async (playerId, cardId) => {
         }
     })
 
-    if (inv?.quantity === 3) return true
+    if (inv?.quantity >= 3) return true
 
     const isForbidden = await Status.count({
         where: {
@@ -161,6 +161,12 @@ export const checkIfPlayerHasMax = async (playerId, cardId) => {
 
     if (cardId === 5790) {
         console.log('Luster Dragon !!isLimited', !!isLimited)
+        console.log('inv?.quantity', inv?.quantity)
+        console.log('!!isLimited && inv?.quantity >= 1', !!isLimited && inv?.quantity >= 1)
+    }
+
+    if (cardId === 8966) {
+        console.log('Snatch Steal !!isLimited', !!isLimited)
         console.log('inv?.quantity', inv?.quantity)
         console.log('!!isLimited && inv?.quantity >= 1', !!isLimited && inv?.quantity >= 1)
     }

@@ -130,6 +130,7 @@ export const awardPacks = async (channel, member, set, num = 1) => {
 
 // CHECK IF PLAYER HAS MAX
 export const checkIfPlayerHasMax = async (playerId, cardId) => {
+    console.log('checkIfPlayerHasMax()')
     const inv = await ForgedInventory.findOne({
         where: {
             playerId: playerId,
@@ -200,6 +201,8 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                 order: [['cardSlot', 'ASC']]
             })]
 
+            console.log('commons.length l204', commons.length)
+
             for (let z = 0; z < commons.length; z++) {
                 const common = commons[z]
                 const hasMax = checkIfPlayerHasMax(player.id, common.cardId)
@@ -209,8 +212,9 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                 }
             }
             
-            console.log('commons', commons)
+            console.log('commons.length l215', commons.length)
             commons = commons.map((p) => p.cardCode)
+            console.log('commonCardCodes', commons)
 
             let rares = [...await ForgedPrint.findAll({ 
                 where: {

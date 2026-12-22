@@ -131,6 +131,7 @@ export const awardPacks = async (channel, member, set, num = 1) => {
 // CHECK IF PLAYER HAS MAX
 export const checkIfPlayerHasMax = async (playerId, cardId) => {
     console.log('checkIfPlayerHasMax()')
+    console.log('cardId', cardId)
     const inv = await ForgedInventory.findOne({
         where: {
             playerId: playerId,
@@ -207,8 +208,10 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                 const common = commons[z]
                 const hasMax = checkIfPlayerHasMax(player.id, common.cardId)
                 if (hasMax) {
+                    console.log('hasMax', hasMax)
                     commons = commons.splice(z, 1)
                     z = z - 1
+                    console.log('z', z)
                 }
             }
             

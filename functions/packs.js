@@ -159,12 +159,6 @@ export const checkIfPlayerHasMax = async (playerId, cardId) => {
         }
     })
 
-    if (cardId === 5790) {
-        console.log('Luster Dragon !!isLimited', !!isLimited)
-        console.log('inv?.quantity', inv?.quantity)
-        console.log('!!isLimited && inv?.quantity >= 1', !!isLimited && inv?.quantity >= 1)
-    }
-
     if (cardId === 8966) {
         console.log('Snatch Steal !!isLimited', !!isLimited)
         console.log('inv?.quantity', inv?.quantity)
@@ -203,7 +197,18 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                     rarity: "com"
                 },
                 order: [['cardSlot', 'ASC']]
-            })].filter(async (p) => (!await checkIfPlayerHasMax(player.id, p.cardId))).map((p) => p.cardCode)
+            })]
+
+            for (let z = 0; z < commons.length; z++) {
+                const common = commons[z]
+                const hasMax = checkIfPlayerHasMax(common)
+                if (hasMax) {
+                    commons = commons.splice(z, 1)
+                    z--
+                }
+            }
+            
+            commons = commons.map((p) => p.cardCode)
 
             const rares = [...await ForgedPrint.findAll({ 
                 where: {
@@ -211,7 +216,18 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                     rarity: "rar"
                 },
                 order: [['cardSlot', 'ASC']]
-            })].filter(async (p) => (!await checkIfPlayerHasMax(player.id, p.cardId))).map((p) => p.cardCode)
+            })]
+
+            for (let z = 0; z < rares.length; z++) {
+                const rare = rares[z]
+                const hasMax = checkIfPlayerHasMax(rare)
+                if (hasMax) {
+                    rares = rares.splice(z, 1)
+                    z--
+                }
+            }
+            
+            rares = rares.map((p) => p.cardCode)
 
             const supers = [...await ForgedPrint.findAll({ 
                 where: {
@@ -219,7 +235,18 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                     rarity: "sup"
                 },
                 order: [['cardSlot', 'ASC']]
-            })].filter((p) => !p.cardCode.includes('-SE')).filter(async (p) => (!await checkIfPlayerHasMax(player.id, p.cardId))).map((p) => p.cardCode)
+            })].filter((p) => !p.cardCode.includes('-SE'))
+
+            for (let z = 0; z < supers.length; z++) {
+                const superRare = supers[z]
+                const hasMax = checkIfPlayerHasMax(superRare)
+                if (hasMax) {
+                    supers = supers.splice(z, 1)
+                    z--
+                }
+            }
+            
+            supers = supers.map((p) => p.cardCode)
 
             const ultras = [...await ForgedPrint.findAll({ 
                 where: {
@@ -227,7 +254,18 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
                     rarity: "ult"
                 },
                 order: [['cardSlot', 'ASC']]
-            })].filter(async (p) => (!await checkIfPlayerHasMax(player.id, p.cardId))).map((p) => p.cardCode)
+            })]
+
+            for (let z = 0; z < ultras.length; z++) {
+                const ultra = ultras[z]
+                const hasMax = checkIfPlayerHasMax(ultra)
+                if (hasMax) {
+                    ultras = ultras.splice(z, 1)
+                    z--
+                }
+            }
+            
+            ultras = ultras.map((p) => p.cardCode)
 
             console.log('ultras', ultras)
         

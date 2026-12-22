@@ -191,7 +191,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
 	
     for (let j = 0; j < num; j++) {
         try {
-            const commons = [...await ForgedPrint.findAll({ 
+            let commons = [...await ForgedPrint.findAll({ 
                 where: {
                     forgedSetId: set.id,
                     rarity: "com"
@@ -210,7 +210,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
             
             commons = commons.map((p) => p.cardCode)
 
-            const rares = [...await ForgedPrint.findAll({ 
+            let rares = [...await ForgedPrint.findAll({ 
                 where: {
                     forgedSetId: set.id,
                     rarity: "rar"
@@ -229,7 +229,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
             
             rares = rares.map((p) => p.cardCode)
 
-            const supers = [...await ForgedPrint.findAll({ 
+            let supers = [...await ForgedPrint.findAll({ 
                 where: {
                     forgedSetId: set.id,
                     rarity: "sup"
@@ -248,7 +248,7 @@ export const awardFirstTwelvePacks = async (channel, member, set, num = 12) => {
             
             supers = supers.map((p) => p.cardCode)
 
-            const ultras = [...await ForgedPrint.findAll({ 
+            let ultras = [...await ForgedPrint.findAll({ 
                 where: {
                     forgedSetId: set.id,
                     rarity: "ult"

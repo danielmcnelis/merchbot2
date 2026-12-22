@@ -143,7 +143,7 @@ export const checkIfPlayerHasMax = async (playerId, cardId) => {
         where: {
             category: 'Forged',
             banlist: 'December 2026',
-            restriction: 'semi-limited',
+            restriction: 'forbidden',
             cardId: cardId
         }
     })
@@ -151,7 +151,7 @@ export const checkIfPlayerHasMax = async (playerId, cardId) => {
     if (isForbidden) {
         return true
     } else {
-        if (inv?.quantity === 0) return false
+        if (inv?.quantity >= 0) return false
     }
 
     const isLimited = await Status.count({
@@ -163,7 +163,13 @@ export const checkIfPlayerHasMax = async (playerId, cardId) => {
         }
     })
 
-    if (isLimited && inv?.quantity === 1) return true
+    if (cardId === 5790) {
+        console.log('Luster Dragon isLimited', isLimited)
+        console.log('inv?.quantity', inv?.quantity)
+        console.log('isLimited && inv?.quantity >= 1', isLimited && inv?.quantity >= 1)
+    }
+
+    if (isLimited && inv?.quantity >= 1) return true
 
     const isSemiLimited = await Status.count({
         where: {
@@ -174,7 +180,7 @@ export const checkIfPlayerHasMax = async (playerId, cardId) => {
         }
     })
 
-    if (isSemiLimited && inv?.quantity === 2) return true
+    if (isSemiLimited && inv?.quantity >= 2) return true
 
     return false
 }

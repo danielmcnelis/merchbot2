@@ -108,7 +108,7 @@ export default {
 
             if (!rarity) return interaction.reply({ content: `Something is wrong with the rarity.`})
         
-            const marketPrice = rarity === 'com' ? 4 :
+            const marketPrice = rarity === 'com' ? 8 :
                 rarity === 'rar' ? 12 :
                 rarity === 'sup' ? 35 :
                 rarity === 'ult' && set.code === "APC" ? 360 :
